@@ -328,10 +328,12 @@ class PointSearcher {
       // Convert RA/Dec to canvas coordinates
       const canvasCoords = this.aladin.world2pix(anim.x, anim.y);
 
-      // Draw the circle with HSB color
-      this.p.colorMode(this.p.HSB);
-      this.p.stroke(anim.hue, anim.saturation, anim.brightness, anim.opacity);
-      this.p.ellipse(canvasCoords[0], canvasCoords[1], anim.size);
+      // A navigation jump can move an active ripple outside the projection.
+      if (canvasCoords) {
+        this.p.colorMode(this.p.HSB);
+        this.p.stroke(anim.hue, anim.saturation, anim.brightness, anim.opacity);
+        this.p.ellipse(canvasCoords[0], canvasCoords[1], anim.size);
+      }
 
       // Update the animation state
       anim.size += this.animationSpeed; // Increase size

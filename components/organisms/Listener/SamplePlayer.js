@@ -135,7 +135,8 @@ class SamplePlayer {
         }
         const instrument = pointTypeToInstrument[point.flag] || "harp"; // Default to 'harp' if type is not found
         let pan = 0;
-        const distanceFromTarget = pointPX[0] - parameters.targetPointPX[0];
+        const targetX = parameters.targetPointPX[0];
+        const distanceFromTarget = (pointPX?.[0] ?? targetX) - targetX;
         pan = linearMap(
           distanceFromTarget,
           -parameters.targetRadiusPX,
